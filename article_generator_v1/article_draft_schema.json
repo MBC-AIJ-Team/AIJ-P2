@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Draft only proposal",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "language",
+    "status",
+    "blocks",
+    "hold_reasons"
+  ],
+  "properties": {
+    "language": {
+      "enum": [
+        "ko",
+        "en"
+      ]
+    },
+    "status": {
+      "enum": [
+        "pending_review",
+        "hold"
+      ]
+    },
+    "blocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "block_id",
+          "section",
+          "text",
+          "claims"
+        ],
+        "properties": {
+          "block_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "section": {
+            "enum": [
+              "headline",
+              "lead",
+              "body",
+              "limitations",
+              "followup",
+              "caption",
+              "table"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "claims": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "claim_id",
+                "text",
+                "kind",
+                "evidence_ids",
+                "status"
+              ],
+              "properties": {
+                "claim_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "kind": {
+                  "enum": [
+                    "fact",
+                    "interpretation",
+                    "hypothesis",
+                    "opinion"
+                  ]
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^EVD-[0-9]{6}$"
+                  }
+                },
+                "status": {
+                  "enum": [
+                    "pending_review",
+                    "hold"
+                  ]
+                }
+              },
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "kind": {
+                        "const": "fact"
+                      },
+                      "status": {
+                        "const": "pending_review"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "evidence_ids": {
+                        "minItems": 1
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "hold_reasons": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "hold"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "hold_reasons": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "pending_review"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "blocks": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}
