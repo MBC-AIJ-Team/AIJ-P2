@@ -28,6 +28,24 @@
 !/docs/STEP04_Design/
 /docs/STEP04_Design/*
 !/docs/STEP04_Design/11_factcheck_approval_design.md
+!/docs/assets/
+/docs/assets/*
+!/docs/assets/readme/
+/docs/assets/readme/*
+!/docs/assets/readme/cover.webp
+!/docs/assets/readme/comparison.webp
+!/docs/assets/readme/outlier.webp
+!/docs/assets/readme/survey.webp
+!/docs/assets/readme/dashboard.webp
+!/docs/assets/readme/archive.webp
+!/docs/assets/readme/analytics.webp
+!/docs/assets/readme/graph.webp
+!/docs/assets/readme/rag.webp
+!/docs/assets/readme/newsroom.webp
+!/docs/assets/readme/discovery.webp
+!/docs/assets/readme/verification.webp
+!/docs/assets/readme/story-overview.webp
+!/docs/assets/readme/journal-cover.webp
 
 !/qa/
 /qa/*
