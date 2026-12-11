@@ -46,6 +46,18 @@
 !/docs/assets/readme/verification.webp
 !/docs/assets/readme/story-overview.webp
 !/docs/assets/readme/journal-cover.webp
+!/docs/assets/readme/portfolio-banner.webp
+!/docs/assets/readme/v24-dashboard.webp
+!/docs/assets/readme/v24-archive.webp
+!/docs/assets/readme/v24-analytics.webp
+!/docs/assets/readme/v24-composer.webp
+!/docs/assets/readme/v24-verification.webp
+!/docs/portfolio/
+/docs/portfolio/*
+!/docs/portfolio/architecture.md
+!/docs/portfolio/data-and-analysis.md
+!/docs/portfolio/editorial-validation.md
+!/docs/portfolio/reproducibility.md
 
 !/qa/
 /qa/*
