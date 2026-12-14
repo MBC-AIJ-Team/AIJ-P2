@@ -1,5 +1,7 @@
 # WHY KOREA AI
 
+[▶ 온라인 발표 체험 | WHY KOREA VISUAL STORY](https://mbc-aij-team.github.io/AIJ-P2/why-korea-ai-presentation/)
+
 ![WHY KOREA AI. 한국문화 데이터 탐사보도 및 기사 자동화. 100편의 콘텐츠에서 새로운 이야기를 발견하다. 제작 콘텐츠 100편, 한영 썸네일 200개, 기준 SQLite 근거 ID 6,219개. 조남수 / 1인 프로젝트 및 AI 협업 / v2.4](docs/assets/readme/portfolio-banner.webp)
 
 **Python · FastAPI · SQLite · ChromaDB · Neo4j · RAG · GraphRAG · Qwen · JavaScript**
