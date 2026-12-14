@@ -1,0 +1,59 @@
+name: Publish interactive presentation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - why-korea-ai-presentation/**
+      - .github/pages-presentation.sha256
+      - .github/workflows/publish-presentation.yml
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  package:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and package approved files
+        shell: bash
+        run: |
+          set -euo pipefail
+          manifest=.github/pages-presentation.sha256
+          test -s "$manifest"
+          staging="$(mktemp -d "$RUNNER_TEMP/presentation.XXXXXX")"
+          while read -r hash file; do
+            [[ "$hash" =~ ^[0-9a-f]{64}$ ]]
+            [[ "$file" =~ ^why-korea-ai-presentation/([a-zA-Z0-9_-]+/)*[a-zA-Z0-9_.-]+$ ]]
+            [[ -f "$file" && ! -L "$file" ]]
+            install -D -m 0644 "$file" "$staging/$file"
+          done < "$manifest"
+          test -f "$staging/why-korea-ai-presentation/index.html"
+          (cd "$staging" && sha256sum --strict --check "$GITHUB_WORKSPACE/$manifest")
+          echo "path=$staging" >> "$GITHUB_ENV"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ env.path }}
+
+  deploy:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}why-korea-ai-presentation/
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
